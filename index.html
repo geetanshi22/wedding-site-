@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayush weds Nisha</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            background-color: #fdf8f5;
+            overflow-x: hidden;
+        }
+        
+        /* Greeting Card Section */
+        .greeting-card {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #f9f3f3 0%, #fff9fb 100%);
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .greeting-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path fill="%23f0d1d9" fill-opacity="0.3" d="M23.2,25.9C34.4,9.6,56.6,5.1,68.7,16.7c12.1,11.6,7.9,33.1-4.5,44.9c-12.4,11.8-33.6,10.7-45.3-1.5 C7.2,48-1.8,27.9,10.8,16.4C23.3,5,39.5,6.9,50,17.7c10.5,10.8,15.7,27.4,9.7,41.2c-6,13.8-22.9,21.8-37.6,17.2 C7.4,71.5-2.2,53.9,5.8,39.5C13.8,25.1,33.8,18.6,46.3,27.9c12.5,9.3,15.5,28.4,7.1,41.9c-8.4,13.5-26.3,18.2-40.2,11.3 C-0.7,74.2-7.6,56.2,0.3,41.9C8.2,27.6,26.4,20.7,40.5,26.9"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .card {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 50px 40px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(175, 124, 142, 0.15);
+            max-width: 700px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+            border: 1px solid rgba(240, 209, 217, 0.5);
+            transform: translateY(0);
+            transition: transform 0.5s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .card h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            color: #b76e79;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+        
+        .card p {
+            font-size: 1.3rem;
+            color: #888;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+        }
+        
+        .hearts {
+            color: #f8a5c2;
+            font-size: 2rem;
+            margin: 20px 0;
+            letter-spacing: 15px;
+        }
+        
+        .date {
+            font-size: 1.5rem;
+            color: #b76e79;
+            margin-top: 20px;
+            font-weight: 500;
+        }
+        
+        .invitation-text {
+            font-size: 1.4rem;
+            color: #b76e79;
+            margin-top: 15px;
+            font-style: italic;
+            font-weight: 500;
+        }
+        
+        /* Couple Photo Section */
+        .couple-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+            background-color: #fff;
+        }
+        
+        .section-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #b76e79;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .couple-photo {
+            width: 100%;
+            max-width: 800px;
+            height: 500px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            position: relative;
+            margin-bottom: 40px;
+        }
+        
+        .couple-photo::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.5));
+        }
+        
+        .couple-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .couple-names {
+            font-size: 2.5rem;
+            font-family: 'Dancing Script', cursive;
+            color: #b76e79;
+            margin-top: 20px;
+        }
+        
+        /* Scroll Down Button */
+        .scroll-down {
+            margin-top: 40px;
+            text-align: center;
+        }
+        
+        .scroll-btn {
+            background-color: #b76e79;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 auto;
+            box-shadow: 0 5px 15px rgba(183, 110, 121, 0.3);
+        }
+        
+        .scroll-btn:hover {
+            background-color: #a35b66;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(183, 110, 121, 0.4);
+        }
+        
+        /* Events Page (hidden by default) */
+        .events-page {
+            display: none;
+            min-height: 100vh;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #f5e8e8 0%, #f9f3f3 100%);
+        }
+        
+        .events-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .events-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: #b76e79;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .event-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        /* Haldi - Carnival Theme (Yellow/Orange) */
+        .haldi-card .event-image {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+        }
+        
+        /* Sangeet - Royal Blue Theme */
+        .sangeet-card .event-image {
+            background: linear-gradient(135deg, #4169E1, #1E3A8A);
+        }
+        
+        /* Wedding - Red Theme */
+        .wedding-card .event-image {
+            background: linear-gradient(135deg, #DC143C, #8B0000);
+        }
+        
+        /* Maiyara - Purple Theme */
+        .maiyara-card .event-image {
+            background: linear-gradient(135deg, #9370DB, #4B0082);
+        }
+        
+        .event-image {
+            height: 200px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 4rem;
+        }
+        
+        .event-content {
+            padding: 25px;
+        }
+        
+        .event-name {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Individual event name colors */
+        .haldi-card .event-name {
+            color: #FF8C00;
+        }
+        
+        .sangeet-card .event-name {
+            color: #4169E1;
+        }
+        
+        .wedding-card .event-name {
+            color: #DC143C;
+        }
+        
+        .maiyara-card .event-name {
+            color: #9370DB;
+        }
+        
+        .event-details {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .event-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            color: #888;
+        }
+        
+        .event-info i {
+            margin-right: 8px;
+            width: 20px;
+        }
+        
+        .back-btn {
+            background-color: #b76e79;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 60px auto 0;
+            box-shadow: 0 5px 15px rgba(183, 110, 121, 0.3);
+        }
+        
+        .back-btn:hover {
+            background-color: #a35b66;
+            transform: translateY(-3px);
+        }
+        
+        .event-icon {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+            color: white;
+        }
+        
+        .location-note {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #b76e79;
+            margin-top: 40px;
+            font-weight: 500;
+            padding: 15px;
+            background-color: rgba(183, 110, 121, 0.1);
+            border-radius: 10px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .location-note i {
+            margin-right: 10px;
+            color: #b76e79;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: #333;
+            color: #fff;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .card h1 {
+                font-size: 3.5rem;
+            }
+            
+            .couple-photo {
+                height: 400px;
+            }
+            
+            .section-title {
+                font-size: 2.8rem;
+            }
+            
+            .events-title {
+                font-size: 3rem;
+            }
+            
+            .event-name {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .card {
+                padding: 40px 25px;
+            }
+            
+            .card h1 {
+                font-size: 2.8rem;
+            }
+            
+            .couple-photo {
+                height: 300px;
+            }
+            
+            .section-title {
+                font-size: 2.3rem;
+            }
+            
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .invitation-text {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Greeting Card Section -->
+    <section class="greeting-card" id="greeting">
+        <div class="card">
+            <h1>Ayush weds Nisha</h1>
+            <p>Together Forever</p>
+            <div class="hearts">
+                <i class="fas fa-heart"></i>
+                <i class="fas fa-heart"></i>
+                <i class="fas fa-heart"></i>
+            </div>
+            <p>We are delighted to invite you to celebrate our wedding</p>
+            <div class="date">21st February 2026</div>
+            <div class="invitation-text">All are invited to share our joy!</div>
+        </div>
+    </section>
+    
+    <!-- Couple Photo Section -->
+    <section class="couple-section" id="couple">
+        <h2 class="section-title">Our Journey Together</h2>
+        <div class="couple-photo">
+            <!-- This would normally be an actual image, using placeholder for demo -->
+            <div style="width:100%; height:100%; background: linear-gradient(to right, #f8e1e7, #e3d1d6); display:flex; justify-content:center; align-items:center; color:#b76e79; font-size:3rem; font-family:'Dancing Script', cursive;">
+                Ayush & Nisha
+            </div>
+        </div>
+        <div class="couple-names">Ayush & Nisha</div>
+        
+        <!-- Scroll Down Button for Events -->
+        <div class="scroll-down">
+            <button class="scroll-btn" id="eventsBtn">
+                <i class="fas fa-calendar-alt"></i> View Wedding Events
+            </button>
+        </div>
+    </section>
+    
+    <!-- Events Page -->
+    <section class="events-page" id="eventsPage">
+        <div class="events-container">
+            <h2 class="events-title">Wedding Events</h2>
+            
+            <div class="location-note">
+                <i class="fas fa-map-marker-alt"></i>
+                All events will be held at: <strong>Princess Majestic Resort, Jaipur</strong>
+            </div>
+            
+            <div class="events-grid">
+                <!-- Haldi Ceremony - Carnival Theme -->
+                <div class="event-card haldi-card">
+                    <div class="event-image">
+                        <div class="event-icon">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-name">Haldi</h3>
+                        <p class="event-details">Join us for the vibrant Haldi ceremony! A carnival-themed celebration where turmeric paste is applied to the bride and groom for blessings, good luck, and glowing skin.</p>
+                        <div class="event-info">
+                            <div><i class="far fa-calendar"></i> <strong>21st February 2026</strong></div>
+                            <div><i class="far fa-clock"></i> <strong>Morning 9:00 AM to 12:00 PM</strong></div>
+                            <div><i class="fas fa-map-marker-alt"></i> Princess Majestic Resort, Jaipur</div>
+                            <div><i class="fas fa-palette"></i> <strong>Carnival Theme - Wear Yellow/Orange!</strong></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sangeet Ceremony - Royal Blue Theme -->
+                <div class="event-card sangeet-card">
+                    <div class="event-image">
+                        <div class="event-icon">
+                            <i class="fas fa-music"></i>
+                        </div>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-name">Sangeet</h3>
+                        <p class="event-details">An evening of music, dance and celebration! Family and friends will perform in this royal blue themed night of entertainment before the wedding day.</p>
+                        <div class="event-info">
+                            <div><i class="far fa-calendar"></i> <strong>20th February 2026</strong></div>
+                            <div><i class="far fa-clock"></i> <strong>Evening 7:00 PM to 10:00 PM</strong></div>
+                            <div><i class="fas fa-map-marker-alt"></i> Princess Majestic Resort, Jaipur</div>
+                            <div><i class="fas fa-palette"></i> <strong>Royal Blue Theme - Dress in Blue!</strong></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Wedding Ceremony - Red Theme -->
+                <div class="event-card wedding-card">
+                    <div class="event-image">
+                        <div class="event-icon">
+                            <i class="fas fa-ring"></i>
+                        </div>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-name">Wedding</h3>
+                        <p class="event-details">The main wedding ceremony where Ayush and Nisha will take their sacred vows and become life partners. Join us for this auspicious red-themed celebration.</p>
+                        <div class="event-info">
+                            <div><i class="far fa-calendar"></i> <strong>21st February 2026</strong></div>
+                            <div><i class="far fa-clock"></i> <strong>4:00 PM to 10:00 PM</strong></div>
+                            <div><i class="fas fa-map-marker-alt"></i> Princess Majestic Resort, Jaipur</div>
+                            <div><i class="fas fa-palette"></i> <strong>Traditional Red Theme</strong></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Maiyara (Reception) - Purple Theme -->
+                <div class="event-card maiyara-card">
+                    <div class="event-image">
+                        <div class="event-icon">
+                            <i class="fas fa-glass-cheers"></i>
+                        </div>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-name">Maiyara</h3>
+                        <p class="event-details">The wedding reception where we celebrate our marriage with all our loved ones. An elegant evening with dinner, festivities, and celebrations.</p>
+                        <div class="event-info">
+                            <div><i class="far fa-calendar"></i> <strong>20th February 2026</strong></div>
+                            <div><i class="far fa-clock"></i> <strong>9:00 PM to 10:00 PM</strong></div>
+                            <div><i class="fas fa-map-marker-alt"></i> Princess Majestic Resort, Jaipur</div>
+                            <div><i class="fas fa-palette"></i> <strong>Elegant Purple Theme</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="location-note">
+                <i class="fas fa-glass-cheers"></i>
+                <strong>All are invited to celebrate with us!</strong> We look forward to sharing our special moments with you.
+            </div>
+            
+            <!-- Back Button -->
+            <button class="back-btn" id="backBtn">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </button>
+        </div>
+    </section>
+    
+    <footer>
+        <p>With love, Ayush & Nisha</p>
+        <p>© 2026 Wedding Website. All rights reserved.</p>
+    </footer>
+    
+    <script>
+        // Events button functionality
+        document.getElementById('eventsBtn').addEventListener('click', function() {
+            // Hide greeting and couple sections
+            document.getElementById('greeting').style.display = 'none';
+            document.getElementById('couple').style.display = 'none';
+            
+            // Show events page
+            document.getElementById('eventsPage').style.display = 'block';
+            
+            // Scroll to top of events page
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Back button functionality
+        document.getElementById('backBtn').addEventListener('click', function() {
+            // Show greeting and couple sections
+            document.getElementById('greeting').style.display = 'flex';
+            document.getElementById('couple').style.display = 'flex';
+            
+            // Hide events page
+            document.getElementById('eventsPage').style.display = 'none';
+            
+            // Scroll to top of page
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add animation to cards on page load
+            const cards = document.querySelectorAll('.card, .event-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+            
+            // Add floating effect to hearts
+            const hearts = document.querySelectorAll('.fa-heart');
+            hearts.forEach((heart, index) => {
+                heart.style.animation = `float 3s ease-in-out ${index * 0.5}s infinite`;
+            });
+            
+            // Add CSS for floating animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes float {
+                    0%, 100% { transform: translateY(0); }
+                    50% { transform: translateY(-10px); }
+                }
+                
+                /* Add subtle animations to event icons */
+                .event-icon {
+                    animation: pulse 2s infinite;
+                }
+                
+                @keyframes pulse {
+                    0% { transform: scale(1); }
+                    50% { transform: scale(1.05); }
+                    100% { transform: scale(1); }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>
